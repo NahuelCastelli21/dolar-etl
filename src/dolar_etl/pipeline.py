@@ -87,7 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     dash_cmd.add_argument("--out", type=Path, help="output folder (default: reports/)")
     dash_cmd.add_argument("--author", default="", help="name shown in the footer")
     dash_cmd.add_argument("--repo", default="", help="https URL of the repository (footer link)")
-    dash_cmd.add_argument("--years", type=int, default=5, help="years of history to embed (0 = all)")
+    dash_cmd.add_argument(
+        "--years", type=int, default=5, help="years of history to embed (0 = all)"
+    )
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s")
@@ -119,3 +121,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

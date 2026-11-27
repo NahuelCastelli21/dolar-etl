@@ -17,8 +17,8 @@ def make_records(today: date | None = None) -> list[dict]:
     days = [(today - timedelta(days=i)).isoformat() for i in (2, 1, 0)]
     oficial = [(1000, 1010), (1005, 1015), (1010, 1020)]
     blue = [(1400, 1420), (1410, 1430), (1420, 1440)]
-    return [rec("oficial", d, *p) for d, p in zip(days, oficial)] + [
-        rec("blue", d, *p) for d, p in zip(days, blue)
+    return [rec("oficial", d, *p) for d, p in zip(days, oficial, strict=True)] + [
+        rec("blue", d, *p) for d, p in zip(days, blue, strict=True)
     ]
 
 
@@ -56,3 +56,4 @@ def payloads_from(records: list[dict]) -> dict:
     for r in records:
         out.setdefault(r["casa"], []).append(r)
     return out
+

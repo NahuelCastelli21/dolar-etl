@@ -103,15 +103,18 @@ def build_payload(
     if hero_key:
         series = gap_all[gap_all["casa"] == hero_key].sort_values("fecha")
         current = float(series.iloc[-1]["brecha_pct"])
-        past = series[
-            pd.to_datetime(series["fecha"]) <= pd.to_datetime(series.iloc[-1]["fecha"]) - pd.Timedelta(days=30)
-        ]
+        cutoff = pd.to_datetime(series.iloc[-1]["fecha"]) - pd.Timedelta(days=30)
+        past = series[pd.to_datetime(series["fecha"]) <= cutoff]
         hero = {
             "key": hero_key,
             "name": LABELS.get(hero_key, hero_key),
             "value": round(current, 1),
             "fecha": series.iloc[-1]["fecha"],
-            "delta_pp": None if past.empty else round(current - float(past.iloc[-1]["brecha_pct"]), 1),
+            "delta_pp": (
+                None
+                if past.empty
+                else round(current - float(past.iloc[-1]["brecha_pct"]), 1)
+            ),
         }
         series = series.assign(mes=series["fecha"].str[:7])
         monthly_df = series.groupby("mes")["brecha_pct"].mean().tail(MONTHS_SHOWN)

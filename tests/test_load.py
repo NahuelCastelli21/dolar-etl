@@ -33,7 +33,9 @@ def test_views_compute_gap_and_returns(tmp_path):
     conn = _setup(tmp_path)
     load.upsert(conn, transform.clean(make_records()))
 
-    gap = conn.execute("SELECT brecha_pct FROM v_brecha WHERE casa='blue' ORDER BY fecha").fetchall()
+    gap = conn.execute(
+        "SELECT brecha_pct FROM v_brecha WHERE casa='blue' ORDER BY fecha"
+    ).fetchall()
     assert [round(g[0], 1) for g in gap] == [40.6, 40.9, 41.2]
 
     returns = conn.execute(
@@ -59,3 +61,4 @@ def test_log_run(tmp_path):
     assert conn.execute("SELECT status, rows_loaded FROM pipeline_runs").fetchall() == [
         ("success", 6)
     ]
+

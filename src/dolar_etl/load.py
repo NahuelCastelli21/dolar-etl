@@ -46,7 +46,8 @@ def upsert(conn: sqlite3.Connection, df: pd.DataFrame) -> int:
     if df.empty:
         return 0
     subset = df[COLUMNS]
-    rows = list(subset.astype(object).where(subset.notna(), None).itertuples(index=False, name=None))
+    clean_subset = subset.astype(object).where(subset.notna(), None)
+    rows = list(clean_subset.itertuples(index=False, name=None))
     with conn:  # one transaction: all rows or none
         conn.executemany(UPSERT_SQL, rows)
     return len(rows)
@@ -83,3 +84,4 @@ def log_run(
                 error,
             ),
         )
+

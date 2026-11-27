@@ -1,0 +1,33 @@
+name: Daily ETL
+
+on:
+  schedule:
+    - cron: "30 21 * * *" # 18:30 in Buenos Aires (UTC-3)
+  workflow_dispatch:
+
+permissions:
+  contents: write # the job commits the refreshed database and report
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[report]"
+      - name: Run pipeline
+        run: python -m dolar_etl run
+      - name: Build report
+        run: python -m dolar_etl report
+      - name: Build dashboard
+        run: python -m dolar_etl dashboard --author "${{ github.repository_owner }}" --repo "https://github.com/${{ github.repository }}"
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dolar.db reports/
+          git diff --staged --quiet || git commit -m "data: refresh $(date -u +%F)"
+          git push

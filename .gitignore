@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Raw API snapshots are re-creatable, so they are not versioned.
+data/raw/

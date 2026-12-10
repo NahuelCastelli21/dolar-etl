@@ -1,6 +1,6 @@
 # Exchange-rate report
 
-_Latest data point: 2026-12-08 - generated 2026-12-09 05:58 UTC_
+_Latest data point: 2026-12-08 - generated 2026-12-10 09:52 UTC_
 
 ## Latest quotes
 
@@ -9,7 +9,7 @@ _Latest data point: 2026-12-08 - generated 2026-12-09 05:58 UTC_
 | blue | 2026-12-08 | 1640.0 | 1660.0 | 1.2195 |
 | bolsa | 2026-12-08 | 1612.5 | 1662.9 | 3.1256 |
 | contadoconliqui | 2026-12-08 | 1746.8 | 1749.1 | 0.1317 |
-| cripto | 2026-12-08 | 1732.96 | 1749.64 | 0.9625 |
+| cripto | 2026-12-08 | 1700.94 | 1741.24 | 2.3693 |
 | mayorista | 2026-12-08 | 1612.0 | 1621.0 | 0.5583 |
 | oficial | 2026-12-08 | 1595.0 | 1645.0 | 3.1348 |
 
@@ -20,7 +20,7 @@ _Latest data point: 2026-12-08 - generated 2026-12-09 05:58 UTC_
 | blue | 6.75 |
 | bolsa | 4.72 |
 | contadoconliqui | 5.06 |
-| cripto | 5.82 |
+| cripto | 5.31 |
 | mayorista | 4.89 |
 | oficial | 4.78 |
 
@@ -28,7 +28,7 @@ _Latest data point: 2026-12-08 - generated 2026-12-09 05:58 UTC_
 
 | casa | fecha | brecha_pct |
 |---|---|---|
-| cripto | 2026-12-08 | 6.36 |
+| cripto | 2026-12-08 | 5.85 |
 | contadoconliqui | 2026-12-08 | 6.33 |
 | bolsa | 2026-12-08 | 1.09 |
 | blue | 2026-12-08 | 0.91 |
@@ -40,8 +40,8 @@ _Latest data point: 2026-12-08 - generated 2026-12-09 05:58 UTC_
 
 | run_at | status | rows_loaded | warnings |
 |---|---|---|---|
+| 2026-12-10 09:52:05 | success | 48 | 2 |
 | 2026-12-09 05:58:34 | success | 54 | 2 |
 | 2026-12-08 07:11:59 | success | 54 | 2 |
 | 2026-12-07 02:44:38 | success | 54 | 2 |
 | 2026-12-06 02:31:35 | success | 54 | 2 |
-| 2026-12-05 02:58:25 | success | 54 | 2 |
